@@ -13,7 +13,7 @@ Estima la **temperatura típica de salida del compresor (sensor T24)** de una fl
 | Qué se estima | Valor | Intervalo creíble 95 % |
 |---|---|---|
 | Temperatura media de la flota al inicio | **642,40 °R** | 642,33 – 642,47 °R |
-| Desviación entre motores | **0,35 °R** | 0,31 – 0,40 °R |
+| Dispersión de T24 entre motores (una lectura por motor) | **0,35 °R** | 0,31 – 0,40 °R |
 | Dónde partiría un motor nuevo | — | 641,70 – 643,09 °R |
 
 El resultado coincide con la solución exacta (el modelo es conjugado) dentro de dos errores de Monte Carlo: el algoritmo está validado.
@@ -52,7 +52,7 @@ flowchart LR
 - Modelo: \(x_i \mid \mu, v \sim N(\mu, v)\), con previa \(v \sim \text{InvGamma}(3; 0{,}1)\) y \(\mu \mid v \sim N(0, v/0{,}01)\), sobre T24 − 642 °R.
 - MH en logaritmos con paseo aleatorio gaussiano (\(s_\mu = 0{,}05\), \(s_v = 0{,}025\)), 5 cadenas × 100.000 iteraciones en `ProcessPoolExecutor`, burn-in de 10.000, semillas registradas.
 - Diagnóstico: \(\hat R \le 1{,}0001\) (clásico y por rangos), aceptación ≈ 41 %, ESS > 53.000.
-- Extras: validación contra la posterior exacta, predictiva posterior y un ANOVA de efectos aleatorios que separa ruido del sensor (≈ 63 %) de diferencias reales entre motores (≈ 37 %).
+- Extras: validación contra la posterior exacta, predictiva posterior y un ANOVA de efectos aleatorios con los primeros 30 ciclos, que separa la variación de ciclo a ciclo (≈ 63 %: ruido de medición y de operación) de las diferencias reales entre motores (≈ 37 %).
 - Código del muestreador: [`mh_cadena.py`](mh_cadena.py).
 
-Proyecto del Electivo *Informática Bayesiana para Ingeniería*, Ingeniería Civil en Mecatrónica, USACH (2026).
+Tarea 1 del Electivo *Informática Bayesiana para Ingeniería*, Ingeniería Civil en Mecatrónica, USACH (2026).
